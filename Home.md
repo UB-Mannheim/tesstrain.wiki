@@ -67,6 +67,14 @@ mv page2img.log ../../../gt/
 
 ### Weisthuemer
 
+```
+mkdir ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/Weisthuemer.git ~/src/github/UB-Mannheim/Weisthuemer
+cd ~/src/github/UB-Mannheim/Weisthuemer/Transcription
+for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+mv page2img.log ../gt
+```
+
 ### dach-ht
 
 ```
@@ -100,12 +108,13 @@ mkdir -p data/gt
 (
 cd data/gt
 ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
-ln -s src/github/UB-Mannheim/digi-gt/gt digi
-ln -s src/github/UB-Mannheim/Fibeln/gt Fibeln
-ln -s src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
-ln -s src/github/UB-Mannheim/hkb-gt/gt HKB
-ln -s src/github/impresso/NZZ-black-letter-ground-truth/gt NZZ
-ln -s src/github/UB-Mannheim/reichsanzeiger-gt/gt Reichsanzeiger
+ln -s ~/src/github/UB-Mannheim/digi-gt/gt digi
+ln -s ~/src/github/UB-Mannheim/Fibeln/gt Fibeln
+ln -s ~/src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
+ln -s ~/src/github/UB-Mannheim/Weisthuemer/gt Weisthuemer
+ln -s ~/src/github/UB-Mannheim/hkb-gt/gt HKB
+ln -s ~/src/github/impresso/NZZ-black-letter-ground-truth/gt NZZ
+ln -s ~/src/github/UB-Mannheim/reichsanzeiger-gt/gt Reichsanzeiger
 for f in $(find -L * -name "*.txt" ! -name "*.gt.txt"); do mv -v $f ${f/.txt/.gt.txt}; done
 )
 
