@@ -52,15 +52,62 @@ mv page2img.log ../../../gt/
 ```
 
 ### Reichsanzeiger
+
+```
+mkdir ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/reichsanzeiger-gt.git ~/src/github/UB-Mannheim/reichsanzeiger-gt
+cd ~/src/github/UB-Mannheim/reichsanzeiger-gt/data
+./download_images.sh
+mv images/* reichsanzeiger-1820-1939/GT-PAGE/
+rmdir images
+cd reichsanzeiger-1820-1939/GT-PAGE
+for xml in $(find . -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+mv page2img.log ../../../gt/
+```
+
 ### Weisthuemer
+
+### dach-ht
+
+```
+mkdir ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/dach-gt.git ~/src/github/UB-Mannheim/dach-gt
+```
+
 ### digi-gt
+
+```
+mkdir ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/digi-gt.git ~/src/github/UB-Mannheim/digi-gt
+cd ~/src/github/UB-Mannheim/digi-gt
+for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
+for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+mv page2img.log gt/
+```
+
 ### digitue-gt
-### 
+
+```
+mkdir ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/digitue-gt.git ~/src/github/UB-Mannheim/digitue-gt
+cd ~/src/github/UB-Mannheim/digitue-gt
+```
 
 ### Run training
 
 ```
 mkdir -p data/gt
-ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt data/gt/AustrianNewspapers
+(
+cd data/gt
+ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
+ln -s src/github/UB-Mannheim/digi-gt/gt digi
+ln -s src/github/UB-Mannheim/Fibeln/gt Fibeln
+ln -s src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
+ln -s src/github/UB-Mannheim/hkb-gt/gt HKB
+ln -s src/github/impresso/NZZ-black-letter-ground-truth/gt NZZ
+ln -s src/github/UB-Mannheim/reichsanzeiger-gt/gt Reichsanzeiger
+for f in $(find -L * -name "*.txt" ! -name "*.gt.txt"); do mv -v $f ${f/.txt/.gt.txt}; done
+)
+
 /usr/bin/time -p nice make EPOCHS=1 MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training 2>&1 | tee -a training.log
 ```
