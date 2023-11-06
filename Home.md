@@ -122,5 +122,5 @@ for f in $(find -L * -name "*.txt" ! -name "*.gt.txt"); do mv -v $f ${f/.txt/.gt
 
 /usr/bin/time -p nice make EPOCHS=1 MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training 2>&1 | tee -a training.log
 
-for i in $(seq 2 32); do (/usr/bin/time -p nice make EPOCHS=$i MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training; mv -iv data/german_print/checkpoints/german_print_checkpoint data/german_print/checkpoints/german_print_$i.checkpoint); done 2>&1 | tee -a data/german_print/training.log
+for i in $(seq 2 32); do (/usr/bin/time -p nice make EPOCHS=$i MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training; cp -av data/german_print/checkpoints/german_print_checkpoint data/german_print/checkpoints/german_print_$i.checkpoint); done 2>&1 | tee -a data/german_print/training.log
 ```
