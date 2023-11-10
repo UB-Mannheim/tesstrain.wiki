@@ -101,6 +101,9 @@ mv page2img.log gt/
 mkdir ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digitue-gt.git ~/src/github/UB-Mannheim/digitue-gt
 cd ~/src/github/UB-Mannheim/digitue-gt
+# Get images.
+for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); base=$(echo $page|sed 's/_[0-9]*$//'); test -f $page.jpg || (echo $page; curl --silent -Lo $page.jpg https://opendigi.ub.uni-tuebingen.de/opendigi/image/$base/$page.jp2/full/full/0/default.jpg)); done
+# Extract line texts and images.
 gt=$(pwd)/gt; for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=$gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
 ```
 
