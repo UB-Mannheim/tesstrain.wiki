@@ -77,7 +77,7 @@ for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../
 mv page2img.log ../gt
 ```
 
-#### dach-ht
+#### dach-gt
 
 ```
 mkdir ~/src/github/UB-Mannheim
@@ -90,7 +90,9 @@ git clone https://github.com/UB-Mannheim/dach-gt.git ~/src/github/UB-Mannheim/da
 mkdir ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digi-gt.git ~/src/github/UB-Mannheim/digi-gt
 cd ~/src/github/UB-Mannheim/digi-gt
+# Get images.
 for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
+# Extract line texts and images.
 for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
 mv page2img.log gt/
 ```
@@ -105,6 +107,7 @@ cd ~/src/github/UB-Mannheim/digitue-gt
 for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); base=$(echo $page|sed 's/_[0-9]*$//'); test -f $page.jpg || (echo $page; curl --silent -Lo $page.jpg https://opendigi.ub.uni-tuebingen.de/opendigi/image/$base/$page.jp2/full/full/0/default.jpg)); done
 # Extract line texts and images.
 gt=$(pwd)/gt; for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=$gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+mv page2img.log gt/
 ```
 
 ### Run training
