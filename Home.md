@@ -118,6 +118,7 @@ mkdir -p data/gt
 cd data/gt
 ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
 ln -s ~/src/github/UB-Mannheim/digi-gt/gt digi
+ln -s ~/src/github/UB-Mannheim/digitue-gt/gt digitue
 ln -s ~/src/github/UB-Mannheim/Fibeln/gt Fibeln
 ln -s ~/src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
 ln -s ~/src/github/UB-Mannheim/Weisthuemer/gt Weisthuemer
