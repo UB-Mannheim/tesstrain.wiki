@@ -4,6 +4,20 @@ Welcome to the UB-Mannheim tesstrain wiki!
 
 ### Prepare training data
 
+The ground truth data sets contain more than 500000 text lines:
+
+```
+AustrianNewspapers 59822
+Fibeln 3871
+GT4HistOCR 313204
+HKB 13394
+NZZ 31003
+Reichsanzeiger 119221
+Weisthuemer 1969
+```
+
+The counts for dach-gt, digi-gt and digitue-gt are still missing in that summary. Those data sets were not used for the first Tesseract training of `german_print`.
+
 #### AustrianNewspapers
 
 ```
