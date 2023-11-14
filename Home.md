@@ -18,6 +18,19 @@ Weisthuemer 1969
 
 The counts for dach-gt, digi-gt and digitue-gt are still missing in that summary. Those data sets were not used for the first Tesseract training of `german_print`.
 
+The currently best new Tesseract model was used on all line images and the results compared with the ground truth lines.
+Here are the resulting line error rates (LER) where Tesseract result and ground truth text were different:
+
+```
+AustrianNewspapers 12764 – LER 21.3 %
+Fibeln 1093 – LER 28.2 %
+GT4HistOCR –
+HKB 1807 – LER 13.4 %
+NZZ 5830 – LER 18.8 %
+Reichsanzeiger 21403 – LER 17.9 %
+Weisthuemer 505 – LER 25.6 %
+```
+
 #### AustrianNewspapers
 
 ```
