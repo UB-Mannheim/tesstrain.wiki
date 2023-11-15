@@ -24,7 +24,7 @@ Here are the resulting line error rates (LER) where Tesseract result and ground 
 ```
 AustrianNewspapers 12764 – LER 21.3 %
 Fibeln 1093 – LER 28.2 %
-GT4HistOCR –
+GT4HistOCR 43529 – LER 13.8 %
 HKB 1807 – LER 13.4 %
 NZZ 5830 – LER 18.8 %
 Reichsanzeiger 21403 – LER 17.9 %
