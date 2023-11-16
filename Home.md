@@ -161,3 +161,40 @@ for i in $(seq 2 32); do (/usr/bin/time -p nice make EPOCHS=$i MODEL_NAME=german
 
 for i in $(seq 1 32); do (/usr/bin/time -p nice make EPOCHS=$i MODEL_NAME=german_print2 NET_SPEC="[1,48,0,1Ct3,3,16Mp3,3Lfys64Lfx96Lrx96Lfx384O1c###]" GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training; cp -av data/german_print2/checkpoints/german_print2_checkpoint data/german_print2/checkpoints/german_print2_$i.checkpoint); done 2>&1 | tee -a data/german_print2/training.log
 ```
+
+### Compare ground truth with OCR results
+
+Run Tesseract with a selected model on all ground truth lines and compare the OCR result with the ground truth text.
+
+```
+MODEL=ubma/german_print_0.877
+(
+cd data/gt
+for d in *; do for gt in $(find -L $d -name "*.gt.txt"); do ocr=$(tesseract ${gt/gt.txt/}*png - --psm 13 -l $MODEL); gt_text=$(cat $gt); test "$ocr" = "$gt_text" || (echo; echo $gt; echo $ocr; echo $gt_text) done; done 2>&1 | tee errors
+)
+```
+
+The resulting file `errors` can be used to find certain kinds of ground truth errors.
+The following code was used to detect wrong transcriptions in GT4HistOCR.
+
+```
+#!/usr/bin/env python3
+
+f = open('errors')
+while True:
+    dummy = f.readline()
+    filename = f.readline()
+    ocr = f.readline().split()
+    gt = f.readline().split()
+    if len(gt) == 0:
+        break
+    if len(ocr) == len(gt):
+        diffs = 0
+        for i in range(0, len(ocr)):
+            if ocr[i] != gt[i]:
+                diffs += 1
+                ocr_word = ocr[i]
+                gt_word = gt[i]
+        if diffs == 1 and len(ocr_word) + 3 < len(gt_word):
+            print(f'{ocr_word=}, {gt_word=}')
+```
