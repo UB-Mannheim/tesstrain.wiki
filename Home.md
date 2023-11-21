@@ -44,20 +44,34 @@ NZZ 5830 – LER 18.8 %
 Reichsanzeiger 21403 – LER 17.9 %
 Weisthuemer 505 – LER 25.6 %
 ```
+#### Install page2img
+
+```
+mkdir -p ~/src/github/OCR-D
+git clone https://github.com/stweil/format-converters.git ~/src/github/OCR-D/format-converters
+cd ~/src/github/OCR-D/format-converters
+python3 -m venv ~/venv
+source ~/venv/bin/activate
+pip install -U pip setuptools -r requirements.txt
+ln -s $PWD/page2img.py $VIRTUAL_ENV/bin/page2img
+```
 
 #### AustrianNewspapers
 
 ```
-mkdir ~/src/github/UB-Mannheim
+# Install data set.
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/AustrianNewspapers.git ~/src/github/UB-Mannheim/AustrianNewspapers
 cd ~/src/github/UB-Mannheim/AustrianNewspapers
-for xml in $(find data/* -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+# There is no need to download any images because they are already part of this data set.
+# Create line images and line transcriptions.
+for xml in $(find data/* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 ```
 
 #### Fibeln
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/Fibeln.git ~/src/github/UB-Mannheim/Fibeln
 cd ~/src/github/UB-Mannheim/Fibeln
 for xml in $(find * -name "*.xml"|xargs fgrep -l 2013-07-15); do (dir=$(dirname $xml); cd $dir; outdir=../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
@@ -75,7 +89,7 @@ git clone https://code.bib.uni-mannheim.de/ocr-d/GT4HistOCR.git
 #### HKB
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/hkb-gt.git ~/src/github/UB-Mannheim/hkb-gt
 cd ~/src/github/UB-Mannheim/hkb-gt/data
 ./download_images_to_page.sh
@@ -87,7 +101,7 @@ mv page2img.log ../../gt/
 #### NZZ
 
 ```
-mkdir ~/src/github/impresso
+mkdir -p ~/src/github/impresso
 git clone https://github.com/UB-Mannheim/NZZ-black-letter-ground-truth.git ~/src/github/impresso/NZZ-black-letter-ground-truth
 cd ~/src/github/impresso/data/GT-PAGE
 for xml in $(find . -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
@@ -97,7 +111,7 @@ mv page2img.log ../../../gt/
 #### Reichsanzeiger
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/reichsanzeiger-gt.git ~/src/github/UB-Mannheim/reichsanzeiger-gt
 cd ~/src/github/UB-Mannheim/reichsanzeiger-gt/data
 ./download_images.sh
@@ -111,7 +125,7 @@ mv page2img.log ../../../gt/
 #### Weisthuemer
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/Weisthuemer.git ~/src/github/UB-Mannheim/Weisthuemer
 cd ~/src/github/UB-Mannheim/Weisthuemer/Transcription
 for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
@@ -121,14 +135,14 @@ mv page2img.log ../gt
 #### dach-gt
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/dach-gt.git ~/src/github/UB-Mannheim/dach-gt
 ```
 
 #### digi-gt
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digi-gt.git ~/src/github/UB-Mannheim/digi-gt
 cd ~/src/github/UB-Mannheim/digi-gt
 # Get images.
@@ -141,7 +155,7 @@ mv page2img.log gt/
 #### digitue-gt
 
 ```
-mkdir ~/src/github/UB-Mannheim
+mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digitue-gt.git ~/src/github/UB-Mannheim/digitue-gt
 cd ~/src/github/UB-Mannheim/digitue-gt
 # Get images.
