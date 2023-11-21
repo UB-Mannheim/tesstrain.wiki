@@ -116,6 +116,7 @@ for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdi
 #### Reichsanzeiger
 
 ```
+# Install data set.
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/reichsanzeiger-gt.git ~/src/github/UB-Mannheim/reichsanzeiger-gt
 cd ~/src/github/UB-Mannheim/reichsanzeiger-gt
@@ -123,7 +124,6 @@ cd ~/src/github/UB-Mannheim/reichsanzeiger-gt
 data/download_images.sh
 mv images/*.jpg data/reichsanzeiger-1820-1939/GT-PAGE/
 rmdir images
-cd reichsanzeiger-1820-1939/GT-PAGE
 # Create line images and line transcriptions.
 for xml in $(find data/reichsanzeiger-1820-1939/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 mv page2img.log gt/
@@ -132,30 +132,42 @@ mv page2img.log gt/
 #### Weisthuemer
 
 ```
+# Install data set.
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/Weisthuemer.git ~/src/github/UB-Mannheim/Weisthuemer
-cd ~/src/github/UB-Mannheim/Weisthuemer/Transcription
-for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
-mv page2img.log ../gt
+cd ~/src/github/UB-Mannheim/Weisthuemer
+# Download page images.
+./get_images
+# Create line images and line transcriptions.
+for xml in $(find Transcription -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
+mv page2img.log gt/
 ```
 
 #### dach-gt
 
 ```
+# Install data set.
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/dach-gt.git ~/src/github/UB-Mannheim/dach-gt
+cd ~/src/github/UB-Mannheim/dach-gt
+# Download page images.
+./get_images.sh
+# Create line images and line transcriptions.
+for xml in $(find data/DE-12/urn_nbn_de_bvb_12-bsb*/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
+mv page2img.log gt/
 ```
 
 #### digi-gt
 
 ```
+# Install data set.
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digi-gt.git ~/src/github/UB-Mannheim/digi-gt
 cd ~/src/github/UB-Mannheim/digi-gt
-# Get images.
-for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
-# Extract line texts and images.
-for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+# Download page images.
+for xml in $(find PPN* -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); test -f $page.jpg || wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
+# Create line images and line transcriptions.
+for xml in $(find * -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 mv page2img.log gt/
 ```
 
