@@ -4,6 +4,20 @@ Welcome to the UB-Mannheim tesstrain wiki!
 
 ### Prepare training data
 
+Tesseract training requires images and transcriptions of text lines.
+So typically for each text line there exist two files, for example demoline.png (image) and demoline.gt.txt (transcription).
+This is what we call a "ground truth pair".
+
+Ideally, the line images and the line transcriptions are perfect.
+In reality line images can contain more than a single line, rotated text, only parts of the expected text, a different text or no text at all.
+The line transcriptions can contain transcription errors or text which does not match the transcription guidelines.
+Here we use training data were such issues were already reduced in many iterations, and that improvement process is still going on.
+
+Most data sets don't include ground truth pairs directly, but PAGE XML files with transcriptions for whole pages.
+Together with the page images (which have to be downloaded), the ground truth pairs for the textlines can be extracted.
+We use `page2img` from an enhanced version of the OCR-D format-converters to do this.
+Get that Python3 script from https://github.com/stweil/format-converters.
+
 The ground truth data sets contain more than 500000 text lines:
 
 ```
