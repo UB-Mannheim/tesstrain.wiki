@@ -84,9 +84,9 @@ for xml in $(find PPN* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; m
 #### GT4HistOCR
 
 ```
+# Install data set. This includes line images and line transcriptions.
 mkdir -p ~/src/code
-cd ~/src/code
-git clone https://code.bib.uni-mannheim.de/ocr-d/GT4HistOCR.git
+git clone https://code.bib.uni-mannheim.de/ocr-d/GT4HistOCR.git ~/src/code/GT4HistOCR
 ```
 
 #### HKB
@@ -94,11 +94,9 @@ git clone https://code.bib.uni-mannheim.de/ocr-d/GT4HistOCR.git
 ```
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/hkb-gt.git ~/src/github/UB-Mannheim/hkb-gt
-cd ~/src/github/UB-Mannheim/hkb-gt/data
-./download_images_to_page.sh
-cd GT-PAGE
-for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
-mv page2img.log ../../gt/
+cd ~/src/github/UB-Mannheim/hkb-gt
+(cd data; ./download_images_to_page.sh)
+for xml in $(find data/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 ```
 
 #### NZZ
@@ -106,9 +104,8 @@ mv page2img.log ../../gt/
 ```
 mkdir -p ~/src/github/impresso
 git clone https://github.com/UB-Mannheim/NZZ-black-letter-ground-truth.git ~/src/github/impresso/NZZ-black-letter-ground-truth
-cd ~/src/github/impresso/data/GT-PAGE
-for xml in $(find . -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
-mv page2img.log ../../../gt/
+cd ~/src/github/impresso
+for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 ```
 
 #### Reichsanzeiger
