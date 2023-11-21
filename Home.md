@@ -92,19 +92,24 @@ git clone https://code.bib.uni-mannheim.de/ocr-d/GT4HistOCR.git ~/src/code/GT4Hi
 #### HKB
 
 ```
+# Install data set.
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/hkb-gt.git ~/src/github/UB-Mannheim/hkb-gt
 cd ~/src/github/UB-Mannheim/hkb-gt
+# Download page images.
 (cd data; ./download_images_to_page.sh)
+# Create line images and line transcriptions.
 for xml in $(find data/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 ```
 
 #### NZZ
 
 ```
+# Install data set. This includes the page images.
 mkdir -p ~/src/github/impresso
 git clone https://github.com/UB-Mannheim/NZZ-black-letter-ground-truth.git ~/src/github/impresso/NZZ-black-letter-ground-truth
 cd ~/src/github/impresso
+# Create line images and line transcriptions.
 for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 ```
 
@@ -113,13 +118,15 @@ for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdi
 ```
 mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/reichsanzeiger-gt.git ~/src/github/UB-Mannheim/reichsanzeiger-gt
-cd ~/src/github/UB-Mannheim/reichsanzeiger-gt/data
-./download_images.sh
-mv images/* reichsanzeiger-1820-1939/GT-PAGE/
+cd ~/src/github/UB-Mannheim/reichsanzeiger-gt
+# Download page images.
+data/download_images.sh
+mv images/*.jpg data/reichsanzeiger-1820-1939/GT-PAGE/
 rmdir images
 cd reichsanzeiger-1820-1939/GT-PAGE
-for xml in $(find . -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=../../../gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2013-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
-mv page2img.log ../../../gt/
+# Create line images and line transcriptions.
+for xml in $(find data/reichsanzeiger-1820-1939/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
+mv page2img.log gt/
 ```
 
 #### Weisthuemer
