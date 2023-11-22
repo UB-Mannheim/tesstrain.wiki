@@ -178,9 +178,9 @@ mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digitue-gt.git ~/src/github/UB-Mannheim/digitue-gt
 cd ~/src/github/UB-Mannheim/digitue-gt
 # Get images.
-for xml in $(find * -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); base=$(echo $page|sed 's/_[0-9]*$//'); test -f $page.jpg || (echo $page; curl --silent -Lo $page.jpg https://opendigi.ub.uni-tuebingen.de/opendigi/image/$base/$page.jp2/full/full/0/default.jpg)); done
+for xml in $(find Theo Tue VD18 -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); base=$(echo $page|sed 's/_[0-9]*$//'); test -f $page.jpg || (echo $page; curl --silent -Lo $page.jpg https://opendigi.ub.uni-tuebingen.de/opendigi/image/$base/$page.jp2/full/full/0/default.jpg)); done
 # Extract line texts and images.
-gt=$(pwd)/gt; for xml in $(find * -name "*.xml"); do (dir=$(dirname $xml); cd $dir; outdir=$gt/$dir; mkdir -p $outdir; echo $xml; xml=$(basename $xml); page2img --out-dir $outdir --page-version 2019-07-15 --text --verbose $xml); done 2>&1 | tee page2img.log
+for xml in $(find Theo Tue VD18 -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee page2img.log
 mv page2img.log gt/
 ```
 
@@ -191,15 +191,21 @@ mkdir -p data/gt
 (
 cd data/gt
 ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
+ln -s ~/src/github/UB-Mannheim/dach-gt/gt dach
 ln -s ~/src/github/UB-Mannheim/digi-gt/gt digi
 ln -s ~/src/github/UB-Mannheim/digitue-gt/gt digitue
 ln -s ~/src/github/UB-Mannheim/Fibeln/gt Fibeln
 ln -s ~/src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
-ln -s ~/src/github/UB-Mannheim/Weisthuemer/gt Weisthuemer
 ln -s ~/src/github/UB-Mannheim/hkb-gt/gt HKB
 ln -s ~/src/github/impresso/NZZ-black-letter-ground-truth/gt NZZ
 ln -s ~/src/github/UB-Mannheim/reichsanzeiger-gt/gt Reichsanzeiger
+ln -s ~/src/github/UB-Mannheim/Weisthuemer/gt Weisthuemer
+
+# Tesseract expects *.gt.txt, so fix the names of the line transcriptions.
 for f in $(find -L * -name "*.txt" ! -name "*.gt.txt"); do mv -v $f ${f/.txt/.gt.txt}; done
+
+# Count lines.
+total=0; for dir in *; do count=$(find -L $dir -name "*.txt"|wc -l); echo "$dir $count"; total=$(expr $total + $count); done; echo "total $total"
 )
 
 /usr/bin/time -p nice make EPOCHS=1 MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training 2>&1 | tee -a training.log
