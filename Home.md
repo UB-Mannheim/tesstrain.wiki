@@ -188,7 +188,7 @@ ln -s ~/src/github/UB-Mannheim/dach-gt/gt dach
 ln -s ~/src/github/UB-Mannheim/digi-gt/gt digi
 ln -s ~/src/github/UB-Mannheim/digitue-gt/gt digitue
 ln -s ~/src/github/UB-Mannheim/Fibeln/gt Fibeln
-ln -s ~/src/github/UB-Mannheim/GT4HistOCR GT4HistOCR
+ln -s ~/src/code/GT4HistOCR GT4HistOCR
 ln -s ~/src/github/UB-Mannheim/hkb-gt/gt HKB
 ln -s ~/src/github/impresso/NZZ-black-letter-ground-truth/gt NZZ
 ln -s ~/src/github/UB-Mannheim/reichsanzeiger-gt/gt Reichsanzeiger
