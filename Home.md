@@ -108,7 +108,7 @@ mkdir -p gt; for xml in $(find data/GT-PAGE -name "*.xml"); do dir=$(dirname $xm
 # Install data set. This includes the page images.
 mkdir -p ~/src/github/impresso
 git clone https://github.com/UB-Mannheim/NZZ-black-letter-ground-truth.git ~/src/github/impresso/NZZ-black-letter-ground-truth
-cd ~/src/github/impresso
+cd ~/src/github/impresso/NZZ-black-letter-ground-truth
 # Create line images and line transcriptions.
 mkdir -p gt; for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
