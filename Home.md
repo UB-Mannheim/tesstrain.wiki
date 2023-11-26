@@ -2,6 +2,28 @@ Welcome to the UB-Mannheim tesstrain wiki!
 
 ## How to train german_print
 
+### Install required software
+
+#### Install page2img
+
+```
+mkdir -p ~/src/github/OCR-D
+git clone https://github.com/stweil/format-converters.git ~/src/github/OCR-D/format-converters
+cd ~/src/github/OCR-D/format-converters
+python3 -m venv ~/venv
+source ~/venv/bin/activate
+pip install -U pip setuptools -r requirements.txt
+ln -s $PWD/page2img.py $VIRTUAL_ENV/bin/page2img
+```
+
+#### Install tesstrain
+
+```
+mkdir -p ~/src/github/tesseract-ocr
+git clone https://github.com/tesseract-ocr/tesstrain.git ~/src/github/tesseract-ocr/tesstrain
+cd ~/src/github/tesseract-ocr/tesstrain
+```
+
 ### Prepare training data
 
 Tesseract training requires images and transcriptions of text lines.
@@ -43,25 +65,6 @@ HKB 1807 – LER 13.4 %
 NZZ 5830 – LER 18.8 %
 Reichsanzeiger 21403 – LER 17.9 %
 Weisthuemer 505 – LER 25.6 %
-```
-#### Install page2img
-
-```
-mkdir -p ~/src/github/OCR-D
-git clone https://github.com/stweil/format-converters.git ~/src/github/OCR-D/format-converters
-cd ~/src/github/OCR-D/format-converters
-python3 -m venv ~/venv
-source ~/venv/bin/activate
-pip install -U pip setuptools -r requirements.txt
-ln -s $PWD/page2img.py $VIRTUAL_ENV/bin/page2img
-```
-
-#### Install tesstrain
-
-```
-mkdir -p ~/src/github/tesseract-ocr
-git clone https://github.com/tesseract-ocr/tesstrain.git ~/src/github/tesseract-ocr/tesstrain
-cd ~/src/github/tesseract-ocr/tesstrain
 ```
 
 #### AustrianNewspapers
