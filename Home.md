@@ -56,6 +56,14 @@ pip install -U pip setuptools -r requirements.txt
 ln -s $PWD/page2img.py $VIRTUAL_ENV/bin/page2img
 ```
 
+#### Install tesstrain
+
+```
+mkdir -p ~/src/github/tesseract-ocr
+git clone https://github.com/tesseract-ocr/tesstrain.git ~/src/github/tesseract-ocr/tesstrain
+cd ~/src/github/tesseract-ocr/tesstrain
+```
+
 #### AustrianNewspapers
 
 ```
@@ -180,6 +188,7 @@ mkdir -p gt; for xml in $(find Theo Tue VD18 -name "*.xml"); do dir=$(dirname $x
 ### Run training
 
 ```
+cd ~/src/github/tesseract-ocr/tesstrain
 mkdir -p data/gt
 (
 cd data/gt
