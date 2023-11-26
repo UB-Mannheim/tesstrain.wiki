@@ -121,9 +121,7 @@ mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/reichsanzeiger-gt.git ~/src/github/UB-Mannheim/reichsanzeiger-gt
 cd ~/src/github/UB-Mannheim/reichsanzeiger-gt
 # Download page images.
-data/download_images.sh
-mv images/*.jpg data/reichsanzeiger-1820-1939/GT-PAGE/
-rmdir images
+(cd data; ./download_images.sh; mv images/*.jpg reichsanzeiger-1820-1939/GT-PAGE/; rmdir images)
 # Create line images and line transcriptions.
 mkdir -p gt; for xml in $(find data/reichsanzeiger-1820-1939/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
