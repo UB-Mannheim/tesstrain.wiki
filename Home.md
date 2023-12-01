@@ -188,6 +188,18 @@ for xml in $(find Theo Tue VD18 -name "*.xml"); do (cd $(dirname $xml); page=$(b
 mkdir -p gt; for xml in $(find Theo Tue VD18 -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
+#### ubtue
+
+```
+mkdir -p ~/src/github/ubtue
+git clone git@github.com:UB-Mannheim/gt-fraktur.git ~/src/github/ubtue/gt-fraktur
+cd ~/src/github/ubtue/gt-fraktur
+# Get images.
+./get_images.sh
+# Extract line texts and images.
+mkdir -p gt; for xml in $(find */*/page -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+```
+
 ### Run training
 
 ```
