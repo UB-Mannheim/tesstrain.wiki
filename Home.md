@@ -192,7 +192,7 @@ mkdir -p gt; for xml in $(find Theo Tue VD18 -name "*.xml"); do dir=$(dirname $x
 
 ```
 mkdir -p ~/src/github/ubtue
-git clone git@github.com:UB-Mannheim/gt-fraktur.git ~/src/github/ubtue/gt-fraktur
+git clone https://github.com/UB-Mannheim/gt-fraktur.git ~/src/github/ubtue/gt-fraktur
 cd ~/src/github/ubtue/gt-fraktur
 # Get images.
 ./get_images.sh
@@ -223,7 +223,7 @@ ln -s ~/src/github/UB-Mannheim/Weisthuemer/gt Weisthuemer
 for f in $(find -L * -name "*.txt" ! -name "*.gt.txt"); do mv -v $f ${f/.txt/.gt.txt}; done
 
 # Count lines.
-total=0; for dir in *; do count=$(find -L $dir -name "*.txt"|wc -l); echo "$dir $count"; total=$(expr $total + $count); done; echo "total $total"
+total=0; for dir in *; do count=$(find -L $dir -name "*.txt"|wc -l|sed s'/^ *//'); echo "$dir $count"; total=$(expr $total + $count); done; echo "total $total"
 )
 
 /usr/bin/time -p nice make EPOCHS=1 MODEL_NAME=german_print GROUND_TRUTH_DIR=data/gt RATIO_TRAIN=0.99 training 2>&1 | tee -a training.log
