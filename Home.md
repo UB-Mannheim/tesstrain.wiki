@@ -208,9 +208,10 @@ mkdir -p data/gt
 (
 cd data/gt
 ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
-ln -s ~/src/github/UB-Mannheim/dach-gt/gt dach
-ln -s ~/src/github/UB-Mannheim/digi-gt/gt digi
-ln -s ~/src/github/UB-Mannheim/digitue-gt/gt digitue
+ln -s ~/src/github/UB-Mannheim/dach-gt/gt DACH
+ln -s ~/src/github/UB-Mannheim/digi-gt/gt Digi
+ln -s ~/src/github/UB-Mannheim/digitue-gt/gt DigiTue
+ln -s ~/src/github/ubtue/gt-fraktur/gt UBTue
 ln -s ~/src/github/UB-Mannheim/Fibeln/gt Fibeln
 ln -s ~/src/code/GT4HistOCR GT4HistOCR
 ln -s ~/src/github/UB-Mannheim/hkb-gt/gt HKB
