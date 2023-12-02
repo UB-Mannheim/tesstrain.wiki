@@ -160,7 +160,7 @@ cd ~/src/github/UB-Mannheim/dach-gt
 # Download page images.
 ./get_images.sh
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find data/DE-12/urn_nbn_de_bvb_12-bsb*/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/DE-1/ppn* data/DE-12/urn_nbn_de_*/GT-PAGE data/DE-17/urn_nbn_de_* -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### digi-gt
