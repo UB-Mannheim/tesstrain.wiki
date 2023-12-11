@@ -76,7 +76,7 @@ git clone https://github.com/UB-Mannheim/AustrianNewspapers.git ~/src/github/UB-
 cd ~/src/github/UB-Mannheim/AustrianNewspapers
 # There is no need to download any images because they are already part of this data set.
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find data/* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/* -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### Fibeln
@@ -89,7 +89,7 @@ cd ~/src/github/UB-Mannheim/Fibeln
 # Download page images.
 ./get_images.sh
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find PPN* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find PPN* -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### GT4HistOCR
@@ -110,7 +110,7 @@ cd ~/src/github/UB-Mannheim/hkb-gt
 # Download page images.
 (cd data; ./download_images_to_page.sh)
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find data/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### NZZ
@@ -121,7 +121,7 @@ mkdir -p ~/src/github/impresso
 git clone https://github.com/UB-Mannheim/NZZ-black-letter-ground-truth.git ~/src/github/impresso/NZZ-black-letter-ground-truth
 cd ~/src/github/impresso/NZZ-black-letter-ground-truth
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find data/NZZ/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/NZZ/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### Reichsanzeiger
@@ -134,7 +134,7 @@ cd ~/src/github/UB-Mannheim/reichsanzeiger-gt
 # Download page images.
 (cd data; ./download_images.sh; mv images/*.jpg reichsanzeiger-1820-1939/GT-PAGE/; rmdir images)
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find data/reichsanzeiger-1820-1939/GT-PAGE -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/reichsanzeiger-1820-1939/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### Weisthuemer
@@ -147,7 +147,7 @@ cd ~/src/github/UB-Mannheim/Weisthuemer
 # Download page images.
 ./get_images
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find Transcription -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find Transcription -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir/$(basename $xml .xml); mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### dach-gt
@@ -171,7 +171,7 @@ mkdir -p ~/src/github/UB-Mannheim
 git clone https://github.com/UB-Mannheim/digi-gt.git ~/src/github/UB-Mannheim/digi-gt
 cd ~/src/github/UB-Mannheim/digi-gt
 # Download page images.
-for xml in $(find PPN* -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); test -f $page.jpg || wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
+for xml in $(find PPN* -name "*.xml"|sort); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); test -f $page.jpg || wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
 # Create line images and line transcriptions.
 mkdir -p gt; for xml in $(find PPN* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
@@ -185,7 +185,7 @@ cd ~/src/github/UB-Mannheim/digitue-gt
 # Get images.
 for xml in $(find Theo Tue VD18 -name "*.xml"); do (cd $(dirname $xml); page=$(basename $xml .xml); base=$(echo $page|sed 's/_[0-9]*$//'); test -f $page.jpg || (echo $page; curl --silent -Lo $page.jpg https://opendigi.ub.uni-tuebingen.de/opendigi/image/$base/$page.jp2/full/full/0/default.jpg)); done
 # Extract line texts and images.
-mkdir -p gt; for xml in $(find Theo Tue VD18 -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find Theo Tue VD18 -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### ubtue
@@ -241,7 +241,7 @@ Run Tesseract with a selected model on all ground truth lines and compare the OC
 MODEL=ubma/german_print_0.877
 (
 cd data/gt
-for d in *; do for gt in $(find -L $d -name "*.gt.txt"); do ocr=$(tesseract ${gt/gt.txt/}*png - --psm 13 -l $MODEL); gt_text=$(cat $gt); test "$ocr" = "$gt_text" || (echo; echo $gt; echo $ocr; echo $gt_text) done; done 2>&1 | tee errors
+for d in *; do for gt in $(find -L $d -name "*.gt.txt"); do ocr=$(tesseract ${gt/gt.txt/}*png - --psm 13 -l $MODEL); gt_text=$(cat $gt); test "$ocr" = "$gt_text" || (echo; echo "$gt"; echo "$ocr"; echo "$gt_text") done; done 2>&1 | tee errors
 )
 ```
 
