@@ -173,7 +173,7 @@ cd ~/src/github/UB-Mannheim/digi-gt
 # Download page images.
 for xml in $(find PPN* -name "*.xml"|sort); do (cd $(dirname $xml); page=$(basename $xml .xml); ppn=$(echo $page|sed "s/_.*//"); test -f $page.jpg || wget https://digi.bib.uni-mannheim.de/fileadmin/digi/$ppn/max/$page.jpg); done
 # Create line images and line transcriptions.
-mkdir -p gt; for xml in $(find PPN* -name "*.xml"); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find PPN* -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 #### digitue-gt
