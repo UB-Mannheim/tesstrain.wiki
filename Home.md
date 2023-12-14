@@ -79,6 +79,22 @@ cd ~/src/github/UB-Mannheim/AustrianNewspapers
 mkdir -p gt; for xml in $(find data/* -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
+#### Charlottenburger Amtsschrifttum
+
+Note: This data set still needs fixes to be qualified for training.
+```
+# Install data set.
+mkdir -p ~/src/github/UB-Mannheim
+git clone https://github.com/UB-Mannheim/charlottenburger-amtsschrifttum.git ~/src/github/UB-Mannheim/charlottenburger-amtsschrifttum
+cd ~/src/github/UB-Mannheim/charlottenburger-amtsschrifttum
+# Download page images and move them to the right places.
+data/download_images.sh
+mv data/*.png data/Paragraphsigns/GT-PAGE/
+mv data/*.tif data/Marksymbols_without_tables/GT-PAGE/
+# Create line images and line transcriptions.
+mkdir -p gt; for xml in $(find data/Marksymbols_without_tables/GT-PAGE data/Paragraphsigns/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+```
+
 #### Fibeln
 
 ```
@@ -208,6 +224,7 @@ mkdir -p data/gt
 (
 cd data/gt
 ln -s ~/src/github/UB-Mannheim/AustrianNewspapers/gt AustrianNewspapers
+# ln -s ~/src/github/UB-Mannheim/charlottenburger-amtsschrifttum/gt CharlottenburgerAmtsschrifttum
 ln -s ~/src/github/UB-Mannheim/dach-gt/gt DACH
 ln -s ~/src/github/UB-Mannheim/digi-gt/gt Digi
 ln -s ~/src/github/UB-Mannheim/digitue-gt/gt DigiTue
