@@ -2,6 +2,8 @@ Welcome to the UB-Mannheim tesstrain wiki!
 
 ## How to train german_print
 
+The model _german_print_ is an effort to get a generic model for printed Latin text with a focus on German, but also usable for Latin and Western European languages. "Generic" means that the model is not limited to a certain period of prints. It was trained with material ranging from early prints (15th century) until a few modern prints (20th century). Because of that training material, it still works better for historic texts than for modern ones.
+
 ### Install required software
 
 #### Install page2img
