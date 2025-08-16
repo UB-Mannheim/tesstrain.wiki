@@ -90,6 +90,9 @@ mkdir -p gt; for xml in $(find data/* -name "*.xml"|sort); do dir=$(dirname $xml
 #### Charlottenburger Amtsschrifttum
 
 Note: This data set still needs fixes to be qualified for training.
+
+Note: The image download from digital.zlb.de is protected by Anubis. It takes much time.
+
 ```
 # Install data set.
 mkdir -p ~/src/github/UB-Mannheim
