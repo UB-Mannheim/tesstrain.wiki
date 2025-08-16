@@ -20,7 +20,7 @@ git clone https://github.com/stweil/format-converters.git ~/src/github/OCR-D/for
 cd ~/src/github/OCR-D/format-converters
 python3 -m venv ~/venv
 source ~/venv/bin/activate
-pip install -U pip setuptools -r requirements.txt
+pip install -U pip -r requirements.txt
 ln -s $PWD/page2img.py $VIRTUAL_ENV/bin/page2img
 ```
 
