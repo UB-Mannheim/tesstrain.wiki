@@ -1,5 +1,137 @@
 ## Training hints from Claude Sonnet 4.6
 
+Q: I'd like to run a new training which uses dropout with the updated code. Which model architecture would you suggest?
+
+A: Now I have a clear picture of the network description language. Here's my recommendation:
+
+---
+
+## Suggested Model Architecture with Dropout
+
+### The `Do<rate>` spec
+
+The network builder already parses dropout via `ParseD()`:
+```
+Do0.5   →  Dropout layer with 50% rate
+Do0.25  →  Dropout layer with 25% rate
+```
+
+---
+
+### Recommended architecture
+
+For a **standard Tesseract OCR training** (based on the existing `lstm` model family), here is a solid baseline with dropout added in the right places:
+
+```
+[1,36,0,1 Ct5,5,16 Mp3,3 Lfx96 Do0.25 Lfx96 Do0.25 O1c105]
+```
+
+**Layer by layer:**
+
+| Spec | Layer | Purpose |
+|---|---|---|
+| `1,36,0,1` | Input | Batch=1, height=36, width=variable, depth=1 (greyscale) |
+| `Ct5,5,16` | Conv (tanh) 5×5, 16 features | Local feature extraction |
+| `Mp3,3` | MaxPool 3×3 | Spatial downsampling |
+| `Lfx96` | Bidirectional LSTM, 96 units | Sequence modelling, left-to-right |
+| `Do0.25` | **Dropout 25%** | Regularise after first LSTM |
+| `Lfx96` | Bidirectional LSTM, 96 units | Deeper sequence modelling |
+| `Do0.25` | **Dropout 25%** | Regularise after second LSTM |
+| `O1c105` | Softmax output | CTC output (replace 105 with your charset size) |
+
+---
+
+### Placement rationale
+
+- **After LSTM layers, not before**: Dropout on LSTM outputs is the most effective placement; applying it to the input of an LSTM is less standard and can destabilise training.
+- **Not on the final output layer**: Dropout before softmax/CTC would corrupt the label distributions.
+- **Not on the convolution input**: The convolutional front-end has few parameters; dropout there rarely helps and can harm early feature learning.
+
+### Dropout rate guidance
+
+| Rate | Recommendation |
+|---|---|
+| `Do0.1–0.2` | Small datasets, conservative regularisation |
+| `Do0.25–Do0.3` | **Good general starting point** |
+| `Do0.5` | Large datasets only; can be too aggressive for OCR |
+
+Start with **`Do0.25`**. If validation loss is still overfitting after a few thousand iterations, increase to `Do0.3` or `Do0.35`.
+
+---
+
+### Training command
+
+```bash
+lstmtraining \
+  --model_output output/mymodel \
+  --traineddata path/to/lang.traineddata \
+  --train_listfile train.list \
+  --eval_listfile eval.list \
+  --net_spec '[1,36,0,1 Ct5,5,16 Mp3,3 Lfx96 Do0.25 Lfx96 Do0.25 O1c105]' \
+  --learning_rate 1e-4 \
+  --max_iterations 50000
+```
+
+> **Note**: Replace `O1c105` with `O1c<N>` where `N` matches the number of characters in your UNICHARSET (you can check with `unicharset_extractor`). The `lstmtraining` tool will also print a warning and auto-correct the number if it doesn't match.
+
+Q: In a previous training (still without dropout) I used `--net_spec '[1,48,0,1Ct3,3,16Mp3,3Lfys64Lfx96Lrx96Lfx384O1c###]'`.
+
+A: Good — that's a well-known Tesseract architecture. Let me break it down and then suggest where to insert dropout:
+
+### Your existing spec, annotated
+
+| Spec | Layer |
+|---|---|
+| `1,48,0,1` | Input — height=48, variable width, greyscale |
+| `Ct3,3,16` | Conv (tanh) 3×3, 16 features |
+| `Mp3,3` | MaxPool 3×3 |
+| `Lfys64` | LSTM forward, **y-direction, summarising** — collapses height to 1 |
+| `Lfx96` | LSTM forward, x-direction, 96 units |
+| `Lrx96` | LSTM reverse, x-direction, 96 units |
+| `Lfx384` | LSTM forward, x-direction, 384 units (the heavy lifter) |
+| `O1c###` | CTC Softmax output |
+
+`Lfx96` + `Lrx96` together form a manual bidirectional pair (equivalent to `Lbx96`). The large `Lfx384` then aggregates their outputs.
+
+---
+
+### Suggested spec with dropout
+
+```
+[1,48,0,1 Ct3,3,16 Mp3,3 Lfys64 Lfx96 Lrx96 Do0.25 Lfx384 Do0.25 O1c###]
+```
+
+**Why these two positions specifically:**
+
+1. **`Do0.25` after `Lrx96`** — regularises the output of the bidirectional pair before the large aggregating LSTM sees it. This is the most impactful position: `Lfx384` has by far the most parameters and benefits most from seeing regularised inputs.
+
+2. **`Do0.25` after `Lfx384`** — regularises the final LSTM representation just before the output layer, preventing the last layer from over-relying on specific features.
+
+**Why not elsewhere:**
+- `Lfys64` collapses the spatial y-dimension — it's a structural layer; dropout there can discard spatial information you can't recover later.
+- Between `Lfx96` and `Lrx96` would break the logical bidirectional pair.
+- On the conv/pool front-end — too few parameters to need regularisation.
+
+---
+
+### Fine-tuning from your existing model
+
+If you want to **start from your existing checkpoint** rather than train from scratch, use `--append_index` to graft the new layers on:
+
+```bash
+lstmtraining \
+  --continue_from output/previous_model.checkpoint \
+  --model_output output/mymodel_dropout \
+  --traineddata path/to/lang.traineddata \
+  --train_listfile train.list \
+  --eval_listfile eval.list \
+  --append_index 5 \
+  --net_spec '[Do0.25 Lfx384 Do0.25 O1c###]' \
+  --learning_rate 1e-4
+```
+
+`--append_index 5` keeps layers 0–5 (`Input` through `Lrx96`) from the existing model and appends the new spec. The `Lfx384` weights will be re-initialised, but the conv and bidirectional LSTM weights are warm-started — significantly faster convergence than training from scratch.
+
 Q: Which spec would you suggest for a training from scratch with a huge amount of training data? The model will be used for Latin script, but ideally should cover Greek script, too. What advantages or disadvantages do the different options have?
 
 A: Great context. A few key factors shape the recommendation for this scenario:
