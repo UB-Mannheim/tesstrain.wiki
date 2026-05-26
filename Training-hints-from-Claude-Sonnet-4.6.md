@@ -1,5 +1,3 @@
-## Training hints from Claude Sonnet 4.6
-
 Q: I'd like to run a new training which uses dropout with the updated code. Which model architecture would you suggest?
 
 A: Now I have a clear picture of the network description language. Here's my recommendation:
